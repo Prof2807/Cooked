@@ -1,36 +1,38 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+🔥 Cooked
+Cooked is a fun web app that takes your Spotify playlist and roasts your music taste. You just drop a link, and an AI critic (powered by Groq) tells you exactly why your taste is "mid," "basic," or just plain "cooked." It even supports multiple languages, so you can get roasted in Hindi, Spanish, Punjabi, and more!
 
-## Getting Started
+I built this project to combine my love for music and modern web tech like Next.js, Tailwind CSS, and Llama-3.
 
-First, run the development server:
+🛠️ How to Install
+Follow these steps to get the project running on your own computer:
 
-```bash
+Clone the project
+
+Open the terminal
+
+Run this command to install all the needed packages:
+
+Bash
+npm install
+Run this to start the app:
+
+Bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+Open http://localhost:3000 in your browser.
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+🔑 Setting up your Secret Keys (.env)
+For the app to work, it needs to talk to Spotify and the AI. You need to create a file named .env.local in the main folder. Inside that file, you need to add three things: your Spotify Client ID, your Spotify Client Secret, and your Groq API Key. You can get the Spotify keys by creating an app on the Spotify Developer Dashboard, and the Groq key from the Groq Console. Your file should look like this:
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+Code snippet
+SPOTIFY_CLIENT_ID=your_id_here
+SPOTIFY_CLIENT_SECRET=your_secret_here
+GROQ_API_KEY=your_groq_key_here
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+🚀 How it Works
+The Frontend: I used Next.js for a fast, snappy experience and Tailwind CSS to make it look dark, sleek, and "burnt."
 
-## Learn More
+The Brain: The app uses the Spotify API to see what songs you listen to, and then sends that list to Groq (Llama-3).
 
-To learn more about Next.js, take a look at the following resources:
+The Result: The AI writes a custom, savage roast based on the specific songs in your list.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Made with ❤️ (and a bit of salt) by Aman.

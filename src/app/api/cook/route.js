@@ -3,7 +3,6 @@ import Groq from "groq-sdk";
 
 const groq = new Groq({ apiKey: process.env.GROQ_API_KEY });
 
-// Helper function to get Spotify Token
 async function getSpotifyToken() {
   const response = await fetch('https://accounts.spotify.com/api/token', {
     method: 'POST',
@@ -21,15 +20,13 @@ async function getSpotifyToken() {
 
 export async function POST(request) {
   try {
-    const { playlistUrl, language = 'English' } = await request.json(); // Accept language
+    const { playlistUrl, language = 'English' } = await request.json();
 
-    // 1. Extract Playlist ID
     const playlistId = playlistUrl.split('playlist/')[1]?.split('?')[0];
     if (!playlistId) {
       return NextResponse.json({ error: "Invalid Playlist ID" }, { status: 400 });
     }
 
-    // 2. Fetch tracks from Spotify
     const token = await getSpotifyToken();
     const spotifyRes = await fetch(
       `https://api.spotify.com/v1/playlists/${playlistId}/tracks?fields=items(track(name,artists(name)))&limit=15`,
@@ -43,7 +40,6 @@ export async function POST(request) {
       .map(item => `${item.track.name} by ${item.track.artists.map(a => a.name).join(', ')}`)
       .join(", ");
 
-    // 3. Generate the Roast with Groq
     const chatCompletion = await groq.chat.completions.create({
       messages: [
         {
@@ -60,7 +56,6 @@ export async function POST(request) {
 
     const roast = chatCompletion.choices[0]?.message?.content || "Your taste is so bad I'm speechless.";
 
-    // 4. Return the final result
     return NextResponse.json({ roast });
 
   } catch (err) {

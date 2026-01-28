@@ -2,19 +2,16 @@
 
 import React, { useState, useEffect } from 'react';
 
-// --- Sidebar Component ---
 export const Sidebar = ({ isOpen, toggle, currentLang, setLang }) => {
     const languages = ["English", "Hinglish" , "Hindi", "Spanish", "French", "Punjabi", "German"];
 
     return (
         <>
-            {/* Dark Overlay */}
             <div 
                 className={`fixed inset-0 bg-black/80 backdrop-blur-sm z-40 transition-opacity duration-300 ${isOpen ? 'opacity-100' : 'opacity-0 pointer-events-none'}`} 
                 onClick={toggle}
             />
             
-            {/* Sidebar Panel */}
             <div className={`fixed top-0 left-0 h-full w-72 bg-[#0a0a0a] border-r border-white/10 z-50 transform transition-transform duration-500 ease-out ${isOpen ? 'translate-x-0' : '-translate-x-full'}`}>
                 <div className="p-8">
                     <div className="flex justify-between items-center mb-10">
@@ -40,7 +37,6 @@ export const Sidebar = ({ isOpen, toggle, currentLang, setLang }) => {
     );
 };
 
-// --- Typewriter Component ---
 const Typewriter = ({ text }) => {
     const [displayedText, setDisplayedText] = useState('');
     useEffect(() => {
@@ -56,7 +52,6 @@ const Typewriter = ({ text }) => {
     return <span>{displayedText}</span>;
 };
 
-// --- Hero Text Component ---
 export const HeroText = ({ intro, highlight, midsentence, credits }) => {
     return (
         <div className="text-center py-12 flex flex-col items-center">
@@ -74,7 +69,6 @@ export const HeroText = ({ intro, highlight, midsentence, credits }) => {
     );
 };
 
-// --- Input Card Component ---
 export const TextInputCard = ({ language }) => {
     const [inputValue, setInputValue] = useState('');
     const [error, setError] = useState('');
@@ -136,14 +130,12 @@ export const TextInputCard = ({ language }) => {
     );
 };
 
-// --- Main Page Wrapper ---
 export default function CookedApp() {
     const [sidebarOpen, setSidebarOpen] = useState(false);
     const [language, setLanguage] = useState('English');
 
     return (
         <main className="min-h-screen bg-black text-white relative overflow-x-hidden">
-            {/* Sidebar Toggle */}
             <button 
                 onClick={() => setSidebarOpen(true)}
                 className="fixed top-8 left-8 z-30 group p-3 bg-white/5 hover:bg-white/10 rounded-full border border-white/10 transition-all"

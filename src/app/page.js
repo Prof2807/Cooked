@@ -1,4 +1,4 @@
-'use client'; // This MUST be the first line
+'use client';
 
 import { TextInputCard, HeroText, Sidebar } from "@/components/InputCard";
 import React, { useState } from 'react';
