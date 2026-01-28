@@ -1,6 +1,8 @@
 🔥 Cooked
 Cooked is a fun web app that takes your Spotify playlist and roasts your music taste. You just drop a link, and an AI critic (powered by Groq) tells you exactly why your taste is "mid," "basic," or just plain "cooked." It even supports multiple languages, so you can get roasted in Hindi, Spanish, Punjabi, and more!
 
+If you want to test go to https://cooked-six.vercel.app/ and for playlist use https://open.spotify.com/playlist/4C9lfeVFBeoWwAXfhpiJpu?si=0585798b877e479f&nd=1&dlsi=51aef08b7625494e.
+
 I built this project to combine my love for music and modern web tech like Next.js, Tailwind CSS, and Llama-3.
 
 🛠️ How to Install
