@@ -21,8 +21,8 @@ async function getSpotifyToken() {
 
 export async function POST(request) {
   try {
-    const { playlistUrl } = await request.json();
-    
+    const { playlistUrl, language = 'English' } = await request.json(); // Accept language
+
     // 1. Extract Playlist ID
     const playlistId = playlistUrl.split('playlist/')[1]?.split('?')[0];
     if (!playlistId) {
@@ -48,7 +48,7 @@ export async function POST(request) {
       messages: [
         {
           role: "system",
-          content: "You are a savage music critic. You 'cook' people based on their Spotify playlists. Use Gen-Z slang (cooked, mid, L taste, delulu). Keep the roast short, punchy, and absolutely brutal. Make the roast 200 words try to roast on each song and overall"
+          content: `You are a savage music critic. You must deliver the roast in ${language} You 'cook' people based on their Spotify playlists. Use Gen-Z slang (cooked, mid, L taste, delulu) and also Use local slang and insults native to ${language}. Keep the roast short, punchy, and absolutely brutal. Make the roast 200 words try to roast on each song and overall`
         },
         {
           role: "user",
@@ -61,7 +61,7 @@ export async function POST(request) {
     const roast = chatCompletion.choices[0]?.message?.content || "Your taste is so bad I'm speechless.";
 
     // 4. Return the final result
-    return NextResponse.json({ roast, tracks: trackList });
+    return NextResponse.json({ roast });
 
   } catch (err) {
     console.error("Cooking Error:", err);
